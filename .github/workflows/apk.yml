@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - run: unzip -o '*.zip'
+      - run: unzip -o "$(ls StampCam-v*.zip | sort -V | tail -n 1)"
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
